@@ -141,15 +141,21 @@ export default function PreviewModal({ wallpaper, onClose }: PreviewModalProps) 
           </div>
         </div>
 
-        {/* Info area */}
+        {/* Info area — liquid glass bar */}
         <div
           style={{
             padding: "20px 28px 24px",
-            background: "#0f1626",
             display: "flex",
             alignItems: "flex-start",
             gap: 16,
             flexWrap: "wrap",
+            borderTop: "1px solid transparent",
+            backgroundImage: `
+              linear-gradient(var(--lg-fill-heavy), var(--lg-fill-heavy)),
+              linear-gradient(90deg, rgba(255,255,255,0.2), rgba(168,85,247,0.15), rgba(99,102,241,0.1), rgba(255,255,255,0.18))
+            `,
+            backgroundOrigin: "padding-box, border-box",
+            backgroundClip: "padding-box, border-box",
           }}
         >
           {/* Left: title + meta */}
@@ -262,7 +268,7 @@ export default function PreviewModal({ wallpaper, onClose }: PreviewModalProps) 
               ) : downloaded ? (
                 <>✓ Downloaded!</>
               ) : (
-                <>↓ Download Free</>
+                <span className="btn-dl-text">↓ Download Free</span>
               )}
             </button>
 
