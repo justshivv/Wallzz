@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
+import MeshBackground from "@/components/MeshBackground";
 
 const geist = Geist({
   variable: "--font-geist-sans",
@@ -38,7 +39,10 @@ export default function RootLayout({
       </head>
       {/* suppressHydrationWarning prevents false errors from browser extensions (e.g. Grammarly) that inject attributes */}
       <body suppressHydrationWarning>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <MeshBackground />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -110,6 +110,21 @@ html.vt-active *::after {
   --skeleton-b:   rgba(0, 0, 0, 0.09);
 }
 
+/* ─── Mesh gradient blob colors ─── */
+:root,
+[data-theme="dark"] {
+  --mesh-1: rgba(34,  197, 94,  0.55);   /* green  */
+  --mesh-2: rgba(99,  102, 241, 0.50);   /* indigo */
+  --mesh-3: rgba(168, 85,  247, 0.42);   /* purple */
+  --mesh-4: rgba(6,   182, 212, 0.28);   /* cyan   */
+}
+[data-theme="light"] {
+  --mesh-1: rgba(34,  197, 94,  0.14);
+  --mesh-2: rgba(99,  102, 241, 0.12);
+  --mesh-3: rgba(168, 85,  247, 0.10);
+  --mesh-4: rgba(6,   182, 212, 0.08);
+}
+
 /* ─── Accent — same both themes ─── */
 :root {
   --accent:      #6366f1;
@@ -209,6 +224,95 @@ body {
 @keyframes border-pulse {
   0%, 100% { box-shadow: 0 0 0 2px rgba(99,102,241,0.2); }
   50%       { box-shadow: 0 0 0 3px rgba(168,85,247,0.35); }
+}
+@keyframes mesh-drift-1 {
+  0%   { transform: translate(0px, 0px)   scale(1);    }
+  25%  { transform: translate(80px, -60px) scale(1.08); }
+  50%  { transform: translate(30px, 50px)  scale(0.95); }
+  75%  { transform: translate(-50px, 20px) scale(1.04); }
+  100% { transform: translate(0px, 0px)   scale(1);    }
+}
+@keyframes mesh-drift-2 {
+  0%   { transform: translate(0px, 0px)    scale(1);    }
+  20%  { transform: translate(-70px, 40px) scale(1.06); }
+  50%  { transform: translate(40px, -80px) scale(0.93); }
+  80%  { transform: translate(60px, 30px)  scale(1.05); }
+  100% { transform: translate(0px, 0px)    scale(1);    }
+}
+@keyframes mesh-drift-3 {
+  0%   { transform: translate(0px, 0px)    scale(1);    }
+  33%  { transform: translate(60px, 60px)  scale(1.1);  }
+  66%  { transform: translate(-40px, -40px) scale(0.9); }
+  100% { transform: translate(0px, 0px)    scale(1);    }
+}
+@keyframes mesh-drift-4 {
+  0%   { transform: translate(0px, 0px)   scale(1);    }
+  40%  { transform: translate(-60px, 70px) scale(1.07); }
+  70%  { transform: translate(50px, -30px) scale(0.96); }
+  100% { transform: translate(0px, 0px)   scale(1);    }
+}
+
+/* ─────────────────────────────────────────────────────────
+   MESH GRADIENT BACKGROUND
+───────────────────────────────────────────────────────── */
+.mesh-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  /* base page color so content areas stay readable */
+  background: var(--bg-primary);
+  transition: background 0.35s ease;
+}
+
+.mesh-blob {
+  position: absolute;
+  border-radius: 50%;
+  /* heavy blur melts blobs into a smooth gradient wash */
+  filter: blur(130px);
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* ── Blob 1 — green, top-left ── */
+.mesh-blob-1 {
+  width: 680px;
+  height: 680px;
+  top: -180px;
+  left: -180px;
+  background: radial-gradient(circle at 40% 40%, var(--mesh-1), transparent 70%);
+  animation: mesh-drift-1 20s ease-in-out infinite;
+}
+
+/* ── Blob 2 — indigo, top-right ── */
+.mesh-blob-2 {
+  width: 750px;
+  height: 750px;
+  top: -220px;
+  right: -220px;
+  background: radial-gradient(circle at 60% 40%, var(--mesh-2), transparent 70%);
+  animation: mesh-drift-2 26s ease-in-out infinite;
+}
+
+/* ── Blob 3 — purple, bottom-centre ── */
+.mesh-blob-3 {
+  width: 560px;
+  height: 560px;
+  bottom: -160px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle at 50% 60%, var(--mesh-3), transparent 70%);
+  animation: mesh-drift-3 18s ease-in-out infinite;
+}
+
+/* ── Blob 4 — cyan accent, bottom-left ── */
+.mesh-blob-4 {
+  width: 420px;
+  height: 420px;
+  bottom: 5%;
+  left: -100px;
+  background: radial-gradient(circle at 30% 60%, var(--mesh-4), transparent 70%);
+  animation: mesh-drift-4 22s ease-in-out infinite;
 }
 
 /* ─────────────────────────────────────────────────────────
